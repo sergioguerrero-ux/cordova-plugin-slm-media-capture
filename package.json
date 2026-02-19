@@ -1,0 +1,26 @@
+{
+  "name": "cordova-plugin-slm-media-capture",
+  "version": "1.0.0",
+  "description": "Captura de imagen, video y audio via intents/pickers nativos",
+  "cordova": {
+    "id": "cordova-plugin-slm-media-capture",
+    "platforms": ["android", "ios"]
+  },
+  "keywords": [
+    "cordova",
+    "media",
+    "capture",
+    "video",
+    "audio",
+    "record",
+    "ecosystem:cordova",
+    "cordova-android",
+    "cordova-ios"
+  ],
+  "author": "Sergio Guerrero M <sergio.guerrero@slm.cloud>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sergioguerrero-ux/cordova-plugin-slm-media-capture.git"
+  }
+}

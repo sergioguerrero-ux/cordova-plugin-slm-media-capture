@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        id="cordova-plugin-slm-media-capture"
+        version="1.0.0">
+
+    <name>SLM Media Capture</name>
+    <description>Captura de imagen, video y audio via intents/pickers nativos</description>
+    <license>MIT</license>
+    <keywords>media,capture,video,audio,record</keywords>
+
+    <engines>
+        <engine name="cordova" version=">=8.0.0" />
+        <engine name="cordova-android" version=">=9.0.0" />
+        <engine name="cordova-ios" version=">=6.0.0" />
+    </engines>
+
+    <js-module src="www/SLMMediaCapture.js" name="SLMMediaCapture">
+        <clobbers target="SLMMediaCapture" />
+    </js-module>
+
+    <!-- iOS -->
+    <platform name="ios">
+        <config-file target="config.xml" parent="/*">
+            <feature name="SLMMediaCapture">
+                <param name="ios-package" value="SLMMediaCapture" />
+            </feature>
+        </config-file>
+
+        <config-file target="*-Info.plist" parent="NSCameraUsageDescription">
+            <string>Necesitamos acceso a la camara para capturar fotos y video.</string>
+        </config-file>
+
+        <config-file target="*-Info.plist" parent="NSMicrophoneUsageDescription">
+            <string>Necesitamos acceso al microfono para grabar audio y video.</string>
+        </config-file>
+
+        <config-file target="*-Info.plist" parent="NSPhotoLibraryUsageDescription">
+            <string>Necesitamos acceso a la galeria para guardar capturas.</string>
+        </config-file>
+
+        <source-file src="src/ios/SLMMediaCapture.swift" />
+
+        <framework src="AVFoundation.framework" />
+        <framework src="Photos.framework" />
+        <framework src="MobileCoreServices.framework" />
+
+        <preference name="SWIFTVERSION" default="5.0" />
+    </platform>
+
+    <!-- Android -->
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="SLMMediaCapture">
+                <param name="android-package" value="com.slm.mediacapture.SLMMediaCapture" />
+            </feature>
+        </config-file>
+
+        <config-file target="AndroidManifest.xml" parent="/*">
+            <uses-permission android:name="android.permission.CAMERA" />
+            <uses-permission android:name="android.permission.RECORD_AUDIO" />
+            <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+            <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+            <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+            <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+        </config-file>
+
+        <source-file src="src/android/SLMMediaCapture.java" target-dir="src/com/slm/mediacapture" />
+    </platform>
+
+</plugin>
